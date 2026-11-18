@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     globalNotFound: true,
-    viewTransition: true,
   },
   images: {
     qualities: [75, 90],

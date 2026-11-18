@@ -1,13 +1,14 @@
-FROM node:22-alpine AS base
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
 
 WORKDIR /app
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# Apply Alpine security fixes and provide native module compatibility at runtime.
+RUN apk upgrade --no-cache && apk add --no-cache gcompat
+
 # Install the exact dependency tree from package-lock.json.
 FROM base AS dependencies
-
-RUN apk add --no-cache libc6-compat
 
 COPY package.json package-lock.json ./
 
@@ -26,16 +27,15 @@ COPY . .
 RUN npm run build
 
 # Keep only files required by the production server.
-FROM node:22-alpine AS runner
-
-WORKDIR /app
+FROM base AS runner
 
 ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-RUN addgroup --system --gid 1001 nodejs \
+# The standalone server needs no npm; omit its bundled dependency tree.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
+  && addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public

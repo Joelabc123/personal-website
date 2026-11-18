@@ -129,7 +129,7 @@ export async function POST(request: Request) {
     timeZone: "Europe/Berlin",
   });
 
-  let transporter: nodemailer.Transporter;
+  let transporter: ReturnType<typeof getTransporter>;
   let adminEmailAddress: string;
   try {
     transporter = getTransporter();

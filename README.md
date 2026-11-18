@@ -5,8 +5,15 @@ and `next-intl`.
 
 ## Development
 
+Use Node.js 26.13.1 LTS (the version in `.nvmrc` is shared with CI):
+
+Create `.env.local` from `.env.example` if it does not exist and keep
+`NEXT_PUBLIC_SITE_URL` configured for development and production builds.
+
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 npm run dev
 ```
 
@@ -18,6 +25,7 @@ before Next.js starts.
 Run the complete local quality checks with:
 
 ```bash
+npm audit
 npm run lint
 npm run typecheck
 npm run test
@@ -43,6 +51,10 @@ Generated WebP files under `public/generated/gallery` and
 files. See `content/gallery/README.md` for the authoring contract.
 
 ## Container deployment
+
+The Dockerfile pins Node.js 26.13.1 on Alpine 3.24 by image digest, applies
+available Alpine security fixes, and runs the standalone server as a non-root
+user. The production stage excludes npm and its bundled dependencies.
 
 Pull requests and pushes to `main` run the quality checks in
 `.github/workflows/docker-publish.yml`. A successful `main` run builds the
