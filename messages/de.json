@@ -43,17 +43,14 @@
       "location": "Köln, Deutschland"
     },
     "cv": {
-      "title": "Lebenslauf",
-      "description": "Ausbildung und berufliche Erfahrung."
+      "title": "Lebenslauf"
     },
     "projects": {
       "title": "Projekte",
-      "description": "Eine Auswahl meiner Arbeiten.",
       "codeLabel": "Animierter TypeScript-Code, der Lebenslauf, Projekte und Reisen zu einem Bento-Portfolio zusammensetzt."
     },
     "travel": {
-      "title": "Galerie",
-      "description": "Erinnerungen aus aller Welt."
+      "title": "Galerie"
     },
     "utilities": {
       "label": "Schnellzugriff",
@@ -78,7 +75,6 @@
     }
   },
   "cv": {
-    "eyebrow": "Curriculum Vitae",
     "title": "Lebenslauf",
     "experience": "Berufserfahrung",
     "education": "Ausbildung",
@@ -86,9 +82,7 @@
     "present": "Heute",
     "from": "ab",
     "pdf": "Lebenslauf als PDF",
-    "location": "München, Deutschland",
-    "links": "Links",
-    "projects": "Projekte ansehen"
+    "location": "München, Deutschland"
   },
   "projects": {
     "title": "Projekte",
@@ -111,11 +105,10 @@
   },
   "travel": {
     "title": "Reisen",
-    "description": "Orte, die in Erinnerung bleiben.",
     "emptyTitle": "Die Reisegalerie wartet auf ihre ersten Bilder.",
     "emptyDescription": "Sobald die ersten Reisebilder im Repository liegen, erscheinen sie automatisch hier.",
     "cardDescription": "Alle Bilder aus %place% ansehen.",
-    "openTrip": "Reise ansehen",
+      "openTrip": "Reise ansehen",
     "imageCountOne": "%count% Bild",
     "imageCountMany": "%count% Bilder",
     "back": "Alle Reisen",

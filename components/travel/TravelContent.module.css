@@ -9,7 +9,7 @@
 
 .travel {
   max-width: 1040px;
-  gap: clamp(3rem, 7vw, 5.5rem);
+  gap: clamp(1.75rem, 4vw, 3rem);
 }
 
 .travelDetail {
@@ -17,7 +17,10 @@
   gap: clamp(1.5rem, 4vw, 2.75rem);
 }
 
-:global(.detail-surface__content):has(> .travel),
+:global(.detail-surface__content):has(> .travel) {
+  padding-top: 0;
+}
+
 :global(.detail-surface__content):has(> .travelDetail) {
   padding-top: clamp(1rem, 3.5vh, 2.5rem);
 }
@@ -46,7 +49,6 @@
   margin-top: 0;
 }
 
-.overviewHeader > p:last-child,
 .detailHeader > p:last-child {
   max-width: 54ch;
   margin-top: var(--p-spacing-md);
@@ -108,10 +110,29 @@
   color: var(--p-color-ink-muted);
 }
 
+.yearList {
+  display: grid;
+  width: 100%;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.yearGroup {
+  display: grid;
+  min-width: 0;
+  gap: var(--p-spacing-lg);
+}
+
+.yearHeading {
+  padding-bottom: var(--p-spacing-sm);
+  border-bottom: 1px solid var(--p-color-hairline);
+  font-size: clamp(1.35rem, 2.5vw, var(--p-typescale-2xl));
+  line-height: 1.2;
+}
+
 .tripList {
   display: grid;
   width: 100%;
-  gap: clamp(2rem, 5vw, 3.75rem);
+  gap: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .tripEntry {
@@ -124,19 +145,11 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--p-spacing-md);
-  padding-inline: 2px;
 }
 
-.tripHeading h2 {
+.tripHeading h3 {
   font-size: clamp(1.05rem, 2vw, var(--p-typescale-xl));
   line-height: 1.2;
-}
-
-.tripHeading > span {
-  color: var(--p-color-ink-muted);
-  font-size: var(--p-typescale-sm);
 }
 
 .tripCard {
@@ -267,6 +280,81 @@
   column-gap: var(--p-spacing-sm);
 }
 
+.gallerySections {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.gallerySection {
+  min-width: 0;
+  scroll-margin-top: 2rem;
+}
+
+.gallerySectionHeading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(48px + var(--p-spacing-md));
+  padding-right: calc(48px + var(--p-spacing-lg));
+  padding-bottom: var(--p-spacing-md);
+  border-bottom: 1px solid var(--p-color-hairline);
+}
+
+.gallerySectionHeading h2 {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--p-spacing-sm);
+  font-size: clamp(1.35rem, 3vw, var(--p-typescale-2xl));
+  line-height: 1.2;
+}
+
+.gallerySectionToggle {
+  position: absolute;
+  inset: 0 0 var(--p-spacing-md);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--p-color-ink);
+  cursor: pointer;
+}
+
+.gallerySectionToggle:hover,
+.gallerySectionToggle:focus-visible {
+  color: var(--p-color-focus);
+}
+
+.gallerySectionNumber {
+  color: var(--p-color-ink-muted);
+  font-size: var(--p-typescale-sm);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallerySectionToggle svg {
+  width: 44px;
+  height: 44px;
+  transition: transform var(--p-motion-duration-fast) var(--p-motion-easing-base);
+}
+
+.gallerySectionToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.gallerySectionPanel {
+  margin-top: var(--p-spacing-lg);
+}
+
+.gallerySectionPanel[hidden] {
+  display: none;
+}
+
 .galleryButton {
   position: relative;
   display: block;
@@ -390,12 +478,14 @@
 }
 
 @media (max-width: 680px) {
-  :global(.detail-surface__content):has(> .travel),
   :global(.detail-surface__content):has(> .travelDetail) {
     padding-top: var(--p-spacing-base);
   }
 
-  .travel,
+  .travel {
+    gap: var(--p-spacing-lg);
+  }
+
   .travelDetail {
     gap: var(--p-spacing-xl);
   }
@@ -449,6 +539,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallerySectionToggle svg {
+    transition: none;
+  }
+
   .tripCard:hover,
   .tripCard:focus-visible,
   .tripCard:hover .tripCardMedia img,

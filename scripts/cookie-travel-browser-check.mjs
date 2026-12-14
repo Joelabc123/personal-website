@@ -1,5 +1,3 @@
-import { writeFile } from "node:fs/promises";
-
 const cdpBase = "http://127.0.0.1:9224";
 const siteBase = "http://127.0.0.1:3114";
 
@@ -68,17 +66,9 @@ async function createClient() {
     );
   }
 
-  async function screenshot(path) {
-    const result = await call("Page.captureScreenshot", {
-      format: "png",
-      captureBeyondViewport: false,
-    });
-    await writeFile(path, Buffer.from(result.data, "base64"));
-  }
-
   await call("Page.enable");
   await call("Runtime.enable");
-  return { call, evaluate, navigate, screenshot, waitFor, close: () => socket.close() };
+  return { call, evaluate, navigate, waitFor, close: () => socket.close() };
 }
 
 const client = await createClient();
@@ -172,7 +162,6 @@ try {
     Math.abs(mobileBanner.bottom) < 1 && Math.abs(mobileBanner.width - 390) < 1,
     `Mobile banner is not attached to the bottom edge: ${JSON.stringify(mobileBanner)}`,
   );
-  await client.screenshot(".cookie-banner-mobile.png");
 
   await client.evaluate(`[
     ...document.querySelector('#cookie-consent-title').closest('section').querySelectorAll('button')
@@ -225,7 +214,6 @@ try {
   assert(lightbox.dialogScrollHeight <= lightbox.dialogClientHeight, "Lightbox is vertically scrollable.");
   assert(lightbox.imageWidth <= lightbox.innerWidth && lightbox.imageHeight <= lightbox.innerHeight, "Lightbox image exceeds its viewport container.");
   assert(lightbox.bodyOverflow === "hidden" && lightbox.rootOverflow === "hidden", "Background scrolling is not locked.");
-  await client.screenshot(".travel-lightbox-portrait.png");
 
   console.log(JSON.stringify({ desktopBanner, mobileBanner, rejectedContact, lightbox }, null, 2));
 } finally {

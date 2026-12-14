@@ -21,6 +21,8 @@
 /build
 
 # misc
+/.agents/
+/.codex/
 .DS_Store
 *.pem
 

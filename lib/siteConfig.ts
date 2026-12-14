@@ -25,6 +25,7 @@ if (
 }
 
 const siteUrl = parsedSiteUrl.origin;
+const postalCode = "80939";
 
 export const siteConfig = {
   name: "Joel Bakirel",
@@ -32,8 +33,9 @@ export const siteConfig = {
   url: siteUrl,
   email: "jb@joelbakirel.de",
   address: {
-    street: "Auf der Vierzig 37",
-    zipCity: "50859 Köln",
+    street: "St.-Nikolaus-Platz 3",
+    postalCode,
+    zipCity: `${postalCode} München`,
     country: "Deutschland",
   },
   social: {

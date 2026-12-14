@@ -18,4 +18,5 @@ online-board-game-lobby.png
 finance-platform-overview.jpg
 ```
 
-Die Originalbilder in diesem Ordner werden von Git ignoriert.
+Git ignoriert die Bilder in diesem Ordner. Verschiebe unverändert verwendete
+Bilder nach `public/images/projects/`, damit keine Kopien zurückbleiben.

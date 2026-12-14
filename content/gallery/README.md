@@ -29,3 +29,10 @@ Default ordering is newest year first, then newest trip date, then place name.
 Images use their numeric prefix and filename. The first image is the default
 cover. Trips with seven or more images collapse to a single place card; set
 `collapsed` to override that behavior.
+
+For a trip with themed chapters, add a `sections` array to `_meta.json`.
+Each section needs a unique lowercase `id`, localized `title` (`de` and `en`),
+and an `images` array. The arrays define the display order and must contain
+every image in the trip exactly once. An optional localized `description`
+appears below the section heading. The lightbox continues through all sections
+in that same order. Trips without sections keep the existing filename order.

@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import LocalizedRouteLink from "@/components/detail/LocalizedRouteLink";
 import GalleryLightbox, {
   type LightboxImage,
+  type LightboxSection,
 } from "@/components/travel/GalleryLightbox";
 import type { Locale } from "@/lib/cv";
 import { getGalleryTrips } from "@/lib/gallery";
@@ -15,7 +16,6 @@ import styles from "./TravelContent.module.css";
 
 type TravelLabels = {
   title: string;
-  description: string;
   emptyTitle: string;
   emptyDescription: string;
   cardDescription: string;
@@ -52,7 +52,6 @@ async function getTravelContext(): Promise<{
     locale: rawLocale === "en" ? "en" : "de",
     labels: {
       title: t("title"),
-      description: t("description"),
       emptyTitle: t("emptyTitle"),
       emptyDescription: t("emptyDescription"),
       cardDescription: t("cardDescription"),
@@ -90,8 +89,7 @@ function TripHeading({
 }) {
   return (
     <div className={styles.tripHeading}>
-      <h2>{localizeGalleryText(trip.meta.place, locale)}</h2>
-      <span>{trip.year}</span>
+      <h3>{localizeGalleryText(trip.meta.place, locale)}</h3>
     </div>
   );
 }
@@ -147,12 +145,14 @@ function TripCard({
 export async function TravelOverview() {
   const { labels, locale } = await getTravelContext();
   const trips = getGalleryTrips();
+  const years = [...new Set(trips.map((trip) => trip.year))].sort(
+    (left, right) => right - left,
+  );
 
   return (
     <div className={styles.travel}>
       <header className={styles.overviewHeader}>
         <h1 id={travelTitleId()}>{labels.title}</h1>
-        <p>{labels.description}</p>
       </header>
 
       {trips.length === 0 ? (
@@ -168,17 +168,30 @@ export async function TravelOverview() {
           </div>
         </section>
       ) : (
-        <section className={styles.tripList} aria-label={labels.gallery}>
-          {trips.map((trip, index) => (
-            <TripCard
-              key={`${trip.year}-${trip.countrySlug}-${trip.tripSlug}`}
-              trip={trip}
-              labels={labels}
-              locale={locale}
-              preload={index === 0}
-            />
+        <div className={styles.yearList} role="group" aria-label={labels.gallery}>
+          {years.map((year) => (
+            <section
+              key={year}
+              className={styles.yearGroup}
+              aria-labelledby={`travel-year-${year}`}
+            >
+              <h2 id={`travel-year-${year}`} className={styles.yearHeading}>
+                {year}
+              </h2>
+              <div className={styles.tripList}>
+                {trips.filter((trip) => trip.year === year).map((trip) => (
+                  <TripCard
+                    key={`${trip.year}-${trip.countrySlug}-${trip.tripSlug}`}
+                    trip={trip}
+                    labels={labels}
+                    locale={locale}
+                    preload={trip === trips[0]}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
-        </section>
+        </div>
       )}
     </div>
   );
@@ -199,6 +212,18 @@ export async function TravelDetail({
     height: image.height,
     alt: localizeGalleryText(image.alt, locale),
   }));
+  const imageIndexById = new Map(images.map((image, index) => [image.id, index]));
+  const sections: LightboxSection[] | undefined = trip.sections?.map((section) => ({
+    id: section.id,
+    title: localizeGalleryText(section.title, locale),
+    imageIndices: section.imageIds.map((id) => imageIndexById.get(id)!),
+  }));
+  const tripDate = trip.meta.date
+    ? new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
+        month: "long",
+        year: "numeric",
+      }).format(new Date(trip.year, Number(trip.meta.date.slice(5)) - 1, 1))
+    : String(trip.year);
 
   return (
     <div className={`${styles.travelDetail} travel-detail-view`}>
@@ -211,7 +236,7 @@ export async function TravelDetail({
 
       <header className={styles.detailHeader}>
         <p className={styles.eyebrow}>
-          {localizeGalleryText(trip.meta.country, locale)} · {trip.year}
+          {localizeGalleryText(trip.meta.country, locale)} · {tripDate}
         </p>
         <h1 id={travelTripTitleId(trip)}>
           {localizeGalleryText(trip.meta.place, locale)}
@@ -221,6 +246,7 @@ export async function TravelDetail({
 
       <GalleryLightbox
         images={images}
+        sections={sections}
         labels={{
           gallery: labels.gallery,
           openImage: labels.openImage,

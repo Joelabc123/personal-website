@@ -48,6 +48,12 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Verify production build on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+        run: npm run build
+
   publish:
     name: Build and publish GHCR image
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

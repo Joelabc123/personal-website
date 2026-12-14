@@ -33,7 +33,6 @@ export default function BentoHome() {
         <CvBentoLink
           className={`${styles.card} ${styles.linkCard} ${styles.cv}`}
           title={t("cv.title")}
-          description={t("cv.description")}
           logos={cvEntries.map((entry) => ({
             id: entry.id,
             src: entry.logo.src,
@@ -51,7 +50,6 @@ export default function BentoHome() {
           <ProjectCodeLoop label={t("projects.codeLabel")} />
           <div>
             <h2>{t("projects.title")}</h2>
-            <p>{t("projects.description")}</p>
           </div>
         </LocalizedRouteLink>
 
@@ -67,7 +65,6 @@ export default function BentoHome() {
           </div>
           <div>
             <h2>{t("travel.title")}</h2>
-            <p>{t("travel.description")}</p>
           </div>
         </LocalizedRouteLink>
 

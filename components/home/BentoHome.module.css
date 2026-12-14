@@ -56,13 +56,6 @@
   line-height: 1.08;
 }
 
-.linkCard p {
-  max-width: 38ch;
-  margin-top: var(--p-spacing-xs);
-  color: var(--p-color-ink-muted);
-  font-size: var(--p-typescale-sm);
-}
-
 .cardTopline {
   position: relative;
   z-index: 2;

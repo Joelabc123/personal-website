@@ -1,6 +1,9 @@
 .git
 .github
 .next
+next-env.d.ts
+public/generated/gallery
+lib/generated/gallery-manifest.json
 node_modules
 coverage
 *.tsbuildinfo

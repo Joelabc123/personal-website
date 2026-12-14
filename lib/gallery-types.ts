@@ -22,6 +22,13 @@ type GalleryImage = {
   layout: GalleryLayout;
 };
 
+type GallerySection = {
+  id: string;
+  title: LocalizedText;
+  description?: LocalizedText;
+  imageIds: readonly string[];
+};
+
 export type GalleryTrip = {
   year: number;
   countrySlug: string;
@@ -29,6 +36,7 @@ export type GalleryTrip = {
   meta: GalleryMeta;
   cover: GalleryImage;
   images: readonly GalleryImage[];
+  sections?: readonly GallerySection[];
   collapsed: boolean;
 };
 

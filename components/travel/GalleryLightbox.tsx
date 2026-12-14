@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -18,8 +18,15 @@ export type LightboxImage = {
   alt: string;
 };
 
+export type LightboxSection = {
+  id: string;
+  title: string;
+  imageIndices: readonly number[];
+};
+
 type GalleryLightboxProps = {
   images: readonly LightboxImage[];
+  sections?: readonly LightboxSection[];
   labels: {
     gallery: string;
     openImage: string;
@@ -32,12 +39,25 @@ type GalleryLightboxProps = {
 
 export default function GalleryLightbox({
   images,
+  sections,
   labels,
 }: GalleryLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const pointerStartX = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(
+    () => new Set(sections?.slice(0, 1).map((section) => section.id) ?? []),
+  );
+
+  function toggleSection(id: string) {
+    setExpandedSections((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   function close() {
     dialogRef.current?.close();
@@ -96,31 +116,80 @@ export default function GalleryLightbox({
   const activeImage =
     activeIndex === null ? undefined : images[activeIndex];
 
+  function imageButton(index: number) {
+    const image = images[index];
+    return (
+      <button
+        key={image.id}
+        type="button"
+        className={styles.galleryButton}
+        onClick={(event) => open(index, event.currentTarget)}
+        aria-label={labels.openImage.replace("%index%", String(index + 1))}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1040px) 46vw, 444px"
+          quality={90}
+        />
+      </button>
+    );
+  }
+
   return (
     <>
-      <div className={styles.galleryGrid} aria-label={labels.gallery}>
-        {images.map((image, index) => (
-          <button
-            key={image.id}
-            type="button"
-            className={styles.galleryButton}
-            onClick={(event) => open(index, event.currentTarget)}
-            aria-label={labels.openImage.replace(
-              "%index%",
-              String(index + 1),
-            )}
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1040px) 46vw, 444px"
-              quality={90}
-            />
-          </button>
-        ))}
-      </div>
+      {sections ? (
+        <div className={styles.gallerySections}>
+          {sections.map((section, index) => {
+            const expanded = expandedSections.has(section.id);
+
+            return (
+              <section
+                key={section.id}
+                id={section.id}
+                className={styles.gallerySection}
+                aria-labelledby={`${section.id}-title`}
+              >
+                <div className={styles.gallerySectionHeading}>
+                  <h2 id={`${section.id}-title`}>
+                    <span className={styles.gallerySectionNumber} aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{section.title}</span>
+                  </h2>
+                  <button
+                    type="button"
+                    className={styles.gallerySectionToggle}
+                    aria-labelledby={`${section.id}-title`}
+                    aria-expanded={expanded}
+                    aria-controls={`${section.id}-images`}
+                    onClick={() => toggleSection(section.id)}
+                  >
+                    <ChevronDown aria-hidden="true" />
+                  </button>
+                </div>
+                <div
+                  id={`${section.id}-images`}
+                  className={styles.gallerySectionPanel}
+                  hidden={!expanded}
+                >
+                  {expanded ? (
+                    <div className={styles.galleryGrid}>
+                      {section.imageIndices.map(imageButton)}
+                    </div>
+                  ) : null}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <div className={styles.galleryGrid} aria-label={labels.gallery}>
+          {images.map((_, index) => imageButton(index))}
+        </div>
+      )}
 
       <dialog
         ref={dialogRef}

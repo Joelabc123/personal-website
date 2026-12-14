@@ -14,7 +14,6 @@ type MarqueeLogo = {
 
 type CvBentoLinkProps = {
   className: string;
-  description: string;
   logos: readonly MarqueeLogo[];
   title: string;
 };
@@ -25,7 +24,6 @@ const INITIAL_GROUP_COUNT = 4;
 
 export default function CvBentoLink({
   className,
-  description,
   logos,
   title,
 }: CvBentoLinkProps) {
@@ -202,7 +200,6 @@ export default function CvBentoLink({
 
         <div className={styles.copy}>
           <h2>{title}</h2>
-          <p>{description}</p>
         </div>
       </div>
     </a>

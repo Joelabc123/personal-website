@@ -124,6 +124,40 @@ function validateMeta(rawMeta, tripLabel) {
     }
   }
 
+  if (rawMeta.sections !== undefined) {
+    assert(
+      Array.isArray(rawMeta.sections) && rawMeta.sections.length > 0,
+      `${tripLabel}: sections must be a non-empty array.`,
+    );
+    const sectionIds = new Set();
+    meta.sections = rawMeta.sections.map((section, index) => {
+      const label = `${tripLabel}: sections[${index}]`;
+      assert(isRecord(section), `${label} must be an object.`);
+      assert(
+        typeof section.id === "string" && SLUG_PATTERN.test(section.id),
+        `${label}.id must be a lowercase ASCII slug.`,
+      );
+      assert(!sectionIds.has(section.id), `${label}.id is duplicated.`);
+      sectionIds.add(section.id);
+      assert(
+        Array.isArray(section.images) && section.images.length > 0 &&
+          section.images.every(
+            (filename) => typeof filename === "string" &&
+              path.basename(filename) === filename,
+          ),
+        `${label}.images must list image filenames.`,
+      );
+      return {
+        id: section.id,
+        title: validateLocalizedText(section.title, `${label}.title`),
+        ...(section.description
+          ? { description: validateLocalizedText(section.description, `${label}.description`) }
+          : {}),
+        images: section.images,
+      };
+    });
+  }
+
   return meta;
 }
 
@@ -259,11 +293,24 @@ async function scanTrip({
     }
   }
 
+  const orderedImages = meta.sections
+    ? meta.sections.flatMap((section) => section.images)
+    : images;
+  if (meta.sections) {
+    const orderedImageNames = new Set(orderedImages);
+    assert(
+      orderedImages.length === images.length &&
+        orderedImageNames.size === images.length &&
+        images.every((filename) => orderedImageNames.has(filename)),
+      `${tripLabel}: sections must contain every image exactly once.`,
+    );
+  }
+
   const processedImages = [];
   const tripOutput = path.join(outputRoot, year, countrySlug, tripSlug);
   await mkdir(tripOutput, { recursive: true });
 
-  for (const [index, filename] of images.entries()) {
+  for (const [index, filename] of orderedImages.entries()) {
     const id = imageId(year, countrySlug, tripSlug, filename);
     assert(!seenIds.has(id), `duplicate image ID "${id}".`);
     seenIds.add(id);
@@ -309,8 +356,8 @@ async function scanTrip({
     }
   }
 
-  const coverFilename = meta.cover ?? images[0];
-  const coverIndex = images.indexOf(coverFilename);
+  const coverFilename = meta.cover ?? orderedImages[0];
+  const coverIndex = orderedImages.indexOf(coverFilename);
   const collapsed =
     typeof meta.collapsed === "boolean"
       ? meta.collapsed
@@ -331,6 +378,18 @@ async function scanTrip({
     },
     cover: processedImages[coverIndex],
     images: processedImages,
+    ...(meta.sections
+      ? {
+          sections: meta.sections.map((section) => ({
+            id: section.id,
+            title: section.title,
+            ...(section.description ? { description: section.description } : {}),
+            imageIds: section.images.map((filename) =>
+              imageId(year, countrySlug, tripSlug, filename),
+            ),
+          })),
+        }
+      : {}),
     collapsed,
   };
 }

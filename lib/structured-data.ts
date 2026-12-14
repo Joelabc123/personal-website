@@ -37,15 +37,15 @@ function personNode(locale: Locale): JsonLd {
     sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
     homeLocation: {
       "@type": "Place",
-      name: locale === "de" ? "Köln, Deutschland" : "Cologne, Germany",
+      name: locale === "de" ? "München, Deutschland" : "Munich, Germany",
     },
     worksFor: experience.map((entry) => ({
       "@type": "Organization",
-      name: entry.organization,
+      name: localize(entry.organization, locale),
     })),
     alumniOf: education.map((entry) => ({
       "@type": "EducationalOrganization",
-      name: entry.organization,
+      name: localize(entry.organization, locale),
     })),
     knowsLanguage: languages.map((language) => localize(language.name, locale)),
   };

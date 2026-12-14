@@ -43,17 +43,14 @@
       "location": "Cologne, Germany"
     },
     "cv": {
-      "title": "CV",
-      "description": "Education and professional experience."
+      "title": "CV"
     },
     "projects": {
       "title": "Projects",
-      "description": "A selection of my work",
       "codeLabel": "Animated TypeScript code composing CV, projects, and travel into a Bento portfolio."
     },
     "travel": {
-      "title": "Gallery",
-      "description": "Memories from around the world"
+      "title": "Gallery"
     },
     "utilities": {
       "label": "Quick access",
@@ -78,17 +75,14 @@
     }
   },
   "cv": {
-    "eyebrow": "Curriculum Vitae",
     "title": "CV",
-    "experience": "Work experience",
+    "experience": "Professional Experience",
     "education": "Education",
-    "languages": "Languages",
+    "languages": "Language Skills",
     "present": "Present",
     "from": "from",
     "pdf": "Download CV",
-    "location": "Munich, Germany",
-    "links": "Links",
-    "projects": "View projects"
+    "location": "Munich, Germany"
   },
   "projects": {
     "title": "Projects",
@@ -111,7 +105,6 @@
   },
   "travel": {
     "title": "Travel",
-    "description": "Places worth remembering.",
     "emptyTitle": "The travel gallery is waiting for its first images.",
     "emptyDescription": "The first travel photos will appear here automatically once they are added to the repository.",
     "cardDescription": "View all pictures from %place%.",

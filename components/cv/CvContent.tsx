@@ -2,13 +2,13 @@ import Image from "next/image";
 import {
   ArrowDownToLine,
   ArrowUpRight,
-  FolderOpen,
   Mail,
   MapPin,
+  Phone,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import {
+  cvPhone,
   education,
   experience,
   languages,
@@ -27,7 +27,6 @@ type CvViewProps = {
   locale: Locale;
   labels: {
     title: string;
-    eyebrow: string;
     experience: string;
     education: string;
     languages: string;
@@ -35,8 +34,6 @@ type CvViewProps = {
     from: string;
     pdf: string;
     location: string;
-    links: string;
-    projects: string;
   };
   variant: "detail" | "print";
 };
@@ -94,10 +91,6 @@ function EntryCard({
 }) {
   const bullets = entry.bullets ? localize(entry.bullets, locale) : [];
   const date = formatDateRange(entry.from, entry.to, locale, labels);
-  const tags =
-    entry.id === "speira-it-governance"
-      ? ["IT Governance", "IT Procurement", "IT-PMO"]
-      : [];
 
   return (
     <article className={styles.entry}>
@@ -106,7 +99,7 @@ function EntryCard({
           <Logo entry={entry} />
           <div className={styles.entryIdentity}>
             <h3>{localize(entry.role, locale)}</h3>
-            <p>{entry.organization}</p>
+            <p>{localize(entry.organization, locale)}</p>
             {entry.location ? (
               <span>{localize(entry.location, locale)}</span>
             ) : null}
@@ -118,14 +111,6 @@ function EntryCard({
           <ul className={styles.bullets}>
             {bullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
-        ) : null}
-
-        {tags.length > 0 ? (
-          <ul className={styles.entryTags} aria-label="Skills">
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
             ))}
           </ul>
         ) : null}
@@ -153,51 +138,16 @@ function SectionHeading({
 
 function Sidebar({ locale, labels }: Pick<CvViewProps, "locale" | "labels">) {
   return (
-    <aside className={styles.sidebar} aria-label={labels.languages}>
-      <div className={styles.sidebarCard}>
-        <section className={styles.sidebarSection}>
-          <h2>{labels.languages}</h2>
-          <ul className={styles.languageList}>
-            {languages.map((language) => (
-              <li key={language.id}>
-                <span>{localize(language.name, locale)}</span>
-                <strong>{localize(language.level, locale)}</strong>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <nav className={styles.sidebarSection} aria-label={labels.links}>
-          <h2>{labels.links}</h2>
-          <ul className={styles.linkList}>
-            <li>
-              <Link href="/projects">
-                <FolderOpen aria-hidden="true" />
-                <span>{labels.projects}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </li>
-            <li>
-              <a href={siteConfig.social.github} target="_blank" rel="noreferrer">
-                <GitHubMark />
-                <span>GitHub</span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <LinkedInMark />
-                <span>LinkedIn</span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+    <aside className={styles.sidebar} aria-labelledby="cv-languages">
+      <h2 id="cv-languages">{labels.languages}</h2>
+      <ul className={styles.languageList}>
+        {languages.map((language) => (
+          <li key={language.id}>
+            <span>{localize(language.name, locale)}</span>
+            <strong>{localize(language.level, locale)}</strong>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 }
@@ -223,7 +173,6 @@ function CvView({ locale, labels, variant }: CvViewProps) {
     >
       <header className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{labels.eyebrow}</p>
           <h1 id="detail-title-cv">{labels.title}</h1>
           <div className={styles.profileLinks}>
             <a href={`mailto:${siteConfig.email}`}>
@@ -232,17 +181,29 @@ function CvView({ locale, labels, variant }: CvViewProps) {
             </a>
             <span>
               <MapPin aria-hidden="true" />
+              {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
               {labels.location}
             </span>
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LinkedInMark />
-              LinkedIn
-              <ArrowUpRight aria-hidden="true" />
+            <a href={`tel:${cvPhone.replaceAll(" ", "")}`}>
+              <Phone aria-hidden="true" />
+              {cvPhone}
             </a>
+            <div className={styles.socialLinks}>
+              <a href={siteConfig.social.github} target="_blank" rel="noreferrer">
+                <GitHubMark />
+                GitHub
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <LinkedInMark />
+                LinkedIn
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -310,7 +271,6 @@ async function getCvViewProps(): Promise<Omit<CvViewProps, "variant">> {
     locale,
     labels: {
       title: t("title"),
-      eyebrow: t("eyebrow"),
       experience: t("experience"),
       education: t("education"),
       languages: t("languages"),
@@ -318,8 +278,6 @@ async function getCvViewProps(): Promise<Omit<CvViewProps, "variant">> {
       from: t("from"),
       pdf: t("pdf"),
       location: t("location"),
-      links: t("links"),
-      projects: t("projects"),
     },
   };
 }

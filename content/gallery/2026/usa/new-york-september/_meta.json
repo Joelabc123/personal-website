@@ -1,0 +1,164 @@
+{
+  "country": { "de": "USA", "en": "United States" },
+  "place": { "de": "New York", "en": "New York" },
+  "date": "2026-09",
+  "cover": "IMG_1351.JPG",
+  "collapsed": true,
+  "sections": [
+    {
+      "id": "stadt",
+      "title": { "de": "Die Stadt", "en": "The city" },
+      "description": {
+        "de": "Von Hudson Yards und der High Line bis zum 9/11 Memorial, Central Park und Midtown bei Nacht.",
+        "en": "From Hudson Yards and the High Line to the 9/11 Memorial, Central Park and Midtown after dark."
+      },
+      "images": [
+        "IMG_4597.JPG", "IMG_1363.JPG", "IMG_4590.JPG", "IMG_4596.JPG",
+        "IMG_4594.JPG", "IMG_9551.JPG", "IMG_9566.JPG", "IMG_9530.JPG",
+        "IMG_9825.JPG", "IMG_4513.JPG", "IMG_4517.JPG", "IMG_1411.JPG",
+        "IMG_1415.JPG", "IMG_1409.JPG", "IMG_4476.JPG",
+        "EFE86B8E-DFAF-4CE8-8FEA-B0E01A147BDB.JPG",
+        "IMG_4464.JPG", "IMG_4467.JPG", "IMG_1344.JPG", "IMG_9497.JPG"
+      ]
+    },
+    {
+      "id": "strassen",
+      "title": { "de": "Auf den Straßen", "en": "On the streets" },
+      "description": {
+        "de": "Häuserschluchten, gelbe Taxis und kleine Beobachtungen zwischen den großen Sehenswürdigkeiten.",
+        "en": "Street canyons, yellow cabs and the small moments between the famous sights."
+      },
+      "images": [
+        "IMG_1307.JPG", "IMG_9432.JPG", "IMG_9721.JPG", "IMG_9734.JPG",
+        "IMG_9957.JPG", "IMG_9815.JPG", "IMG_9765.JPG", "IMG_9952.JPG",
+        "IMG_4475.JPG", "IMG_4440.JPG", "IMG_1320.JPG", "IMG_4451.JPG",
+        "2F561E75-F599-4EF5-875B-401B09896B4E.JPG"
+      ]
+    },
+    {
+      "id": "kunst",
+      "title": { "de": "Kunst & Museen", "en": "Art & museums" },
+      "description": {
+        "de": "Von Skulpturen und alten Meistern über Impressionismus bis zur modernen Malerei.",
+        "en": "From sculpture and old masters through Impressionism to modern painting."
+      },
+      "images": [
+        "IMG_9353.JPG", "IMG_9364.JPG", "IMG_9361.JPG", "IMG_9380.JPG",
+        "IMG_9383.JPG", "IMG_9387.JPG", "IMG_9398.JPG", "IMG_9399.JPG",
+        "IMG_1297.JPG", "IMG_9393.JPG", "IMG_9392.JPG", "IMG_9391.JPG",
+        "IMG_9390.JPG", "IMG_1398.JPG", "IMG_9395.JPG", "IMG_1403.JPG",
+        "IMG_1404.JPG", "IMG_1400.JPG", "IMG_9400.JPG", "IMG_9401.JPG"
+      ]
+    },
+    {
+      "id": "essen",
+      "title": { "de": "Essen in New York", "en": "Eating in New York" },
+      "description": {
+        "de": "Tacos, kleine Teller und deftige Sandwiches als Pause vom Stadtspaziergang.",
+        "en": "Tacos, small plates and hearty sandwiches between walks through the city."
+      },
+      "images": [
+        "IMG_9305.JPG", "IMG_9429.JPG", "IMG_1263.JPG", "IMG_1383.JPG",
+        "IMG_1392.JPG"
+      ]
+    },
+    {
+      "id": "skyline",
+      "title": { "de": "Über den Dächern", "en": "Above the rooftops" },
+      "description": {
+        "de": "Ein Blick über Manhattan, vom hellen Nachmittag bis zum Lichtermeer in der Nacht.",
+        "en": "Looking out over Manhattan, from a bright afternoon to a sea of lights at night."
+      },
+      "images": [
+        "IMG_1351.JPG", "IMG_1350.JPG", "IMG_9656.JPG", "IMG_4609.JPG",
+        "IMG_9672.JPG", "IMG_9663.JPG", "IMG_1359.JPG"
+      ]
+    },
+    {
+      "id": "am-wasser",
+      "title": { "de": "Am Wasser", "en": "By the water" },
+      "description": {
+        "de": "Freiheitsstatue, Flussufer und Brücken in der Dämmerung – zum Schluss die Lichter der Stadt.",
+        "en": "The Statue of Liberty, riverfront and bridges at dusk, ending with the city lights."
+      },
+      "images": [
+        "IMG_9449.JPG", "IMG_1333.JPG", "IMG_9784.JPG", "IMG_9934.JPG",
+        "IMG_9508.JPG", "IMG_9509.JPG", "IMG_9480.JPG"
+      ]
+    }
+  ],
+  "alt": {
+    "IMG_4597.JPG": { "de": "Die spiralförmige Aussichtsplattform Vessel in Hudson Yards", "en": "The spiral Vessel observation structure at Hudson Yards" },
+    "IMG_1363.JPG": { "de": "Eingang in Hudson Yards mit bunten Bildern im Hintergrund", "en": "Hudson Yards entrance with colourful images behind it" },
+    "IMG_4590.JPG": { "de": "Blick von der High Line zwischen Backsteingebäuden hindurch", "en": "View along the High Line between brick buildings" },
+    "IMG_4596.JPG": { "de": "Hohe Glasgebäude über einer belebten Straße", "en": "Tall glass buildings above a busy street" },
+    "IMG_4594.JPG": { "de": "Empire State Building über den Dächern der Stadt", "en": "Empire State Building above the city rooftops" },
+    "IMG_9551.JPG": { "de": "Straßenblick auf einen modernen Wolkenkratzer", "en": "Street view towards a modern skyscraper" },
+    "IMG_9566.JPG": { "de": "Bunte Skulptur zwischen hohen Häusern", "en": "Colourful sculpture between tall buildings" },
+    "IMG_9530.JPG": { "de": "Grüne Straßenecke vor roten Backsteinhäusern", "en": "Leafy street corner in front of red brick buildings" },
+    "IMG_9825.JPG": { "de": "Säulenfassade neben modernen Hochhäusern", "en": "Columned facade beside modern high-rises" },
+    "IMG_4513.JPG": { "de": "Historisches Gebäude zwischen gläsernen Türmen", "en": "Historic building between glass towers" },
+    "IMG_4517.JPG": { "de": "One World Trade Center aus einer Straße heraus gesehen", "en": "One World Trade Center seen from the street" },
+    "IMG_1411.JPG": { "de": "Namen am Rand des 9/11 Memorials im Abendlicht", "en": "Names at the 9/11 Memorial in evening light" },
+    "IMG_1415.JPG": { "de": "Gedenkbecken des 9/11 Memorials mit One World Trade Center", "en": "9/11 Memorial pool with One World Trade Center" },
+    "IMG_1409.JPG": { "de": "Lichtdurchflutete Halle des Oculus", "en": "Light-filled Oculus hall" },
+    "IMG_4476.JPG": { "de": "See im Central Park mit Skyline am Horizont", "en": "Central Park lake with the skyline on the horizon" },
+    "EFE86B8E-DFAF-4CE8-8FEA-B0E01A147BDB.JPG": { "de": "Blick durch Bäume über einen See auf die Skyline", "en": "View through trees across a lake towards the skyline" },
+    "IMG_4464.JPG": { "de": "Beleuchtetes Empire State Building bei Nacht", "en": "Illuminated Empire State Building at night" },
+    "IMG_4467.JPG": { "de": "Bunte Reklametafeln und Hochhäuser bei Nacht", "en": "Colourful signs and high-rises at night" },
+    "IMG_1344.JPG": { "de": "Mit einer US-Flagge geschmückte Börsenfassade bei Nacht", "en": "Stock exchange facade draped with a US flag at night" },
+    "IMG_9497.JPG": { "de": "Lichtstrahlen des Tribute in Light über den Häusern", "en": "Tribute in Light beams rising above the buildings" },
+    "IMG_1307.JPG": { "de": "Ruhige Straße zwischen hohen Gebäuden", "en": "Quiet street between tall buildings" },
+    "IMG_9432.JPG": { "de": "Straßenecke mit Blick nach oben auf die Fassaden", "en": "Street corner looking up at the facades" },
+    "IMG_9721.JPG": { "de": "Verkehr auf einer sonnigen New Yorker Straße", "en": "Traffic on a sunny New York street" },
+    "IMG_9734.JPG": { "de": "Lange Allee mit Fußgängerüberweg", "en": "Long avenue with a pedestrian crossing" },
+    "IMG_9957.JPG": { "de": "Straßenschlucht mit Autos und Wolkenkratzern", "en": "Street canyon with cars and skyscrapers" },
+    "IMG_9815.JPG": { "de": "Gelbes Taxi fährt durch eine Kreuzung", "en": "Yellow taxi driving through an intersection" },
+    "IMG_9765.JPG": { "de": "Geparkte Autos vor Backsteinhäusern", "en": "Parked cars in front of brick buildings" },
+    "IMG_9952.JPG": { "de": "Weg durch einen grünen Park mit Wolkenkratzer dahinter", "en": "Path through a green park with a skyscraper beyond" },
+    "IMG_4475.JPG": { "de": "Baumgesäumte Straßenecke mit Fahrzeugen", "en": "Tree-lined street corner with vehicles" },
+    "IMG_4440.JPG": { "de": "Kreuzung an der East 109th Street", "en": "Intersection at East 109th Street" },
+    "IMG_1320.JPG": { "de": "Fußweg vor historischen Stadthäusern", "en": "Walkway in front of historic city buildings" },
+    "IMG_4451.JPG": { "de": "Beleuchtete Fassaden entlang einer Straße bei Nacht", "en": "Illuminated facades along a street at night" },
+    "2F561E75-F599-4EF5-875B-401B09896B4E.JPG": { "de": "Nächtliche Straße mit hell beleuchteten Hochhäusern", "en": "Night street with brightly lit high-rises" },
+    "IMG_9353.JPG": { "de": "Skulpturen in einer hohen Museumshalle", "en": "Sculptures in a tall museum hall" },
+    "IMG_9364.JPG": { "de": "Detail einer reich verzierten Decke", "en": "Detail of an elaborately decorated ceiling" },
+    "IMG_9361.JPG": { "de": "Weiße Marmorskulptur im Museum", "en": "White marble sculpture in a museum" },
+    "IMG_9380.JPG": { "de": "Lange Galerie mit Gemälden an roten Wänden", "en": "Long gallery of paintings on red walls" },
+    "IMG_9383.JPG": { "de": "Museumssaal mit Gemälden und Sitzbank", "en": "Museum gallery with paintings and a bench" },
+    "IMG_9387.JPG": { "de": "Religiöses Gemälde in vergoldetem Rahmen", "en": "Religious painting in a gilded frame" },
+    "IMG_9398.JPG": { "de": "Gemaltes Landschaftsbild mit Feuer und Rauch", "en": "Landscape painting with fire and smoke" },
+    "IMG_9399.JPG": { "de": "Dunkle gemalte Hafenlandschaft", "en": "Dark painted harbour landscape" },
+    "IMG_1297.JPG": { "de": "Zwei Landschaftsgemälde nebeneinander", "en": "Two landscape paintings side by side" },
+    "IMG_9393.JPG": { "de": "Grün-blaues Gemälde in goldenem Rahmen", "en": "Green and blue painting in a golden frame" },
+    "IMG_9392.JPG": { "de": "Helles Gemälde einer Kathedrale", "en": "Light-toned painting of a cathedral" },
+    "IMG_9391.JPG": { "de": "Blumenstillleben in geschnitztem Rahmen", "en": "Flower still life in a carved frame" },
+    "IMG_9390.JPG": { "de": "Sonnenblumen in einer Vase auf einem Gemälde", "en": "Sunflowers in a vase in a painting" },
+    "IMG_1398.JPG": { "de": "Sternenhimmel auf einem Gemälde im Museum", "en": "Starry night sky in a museum painting" },
+    "IMG_9395.JPG": { "de": "Gemaltes Porträt eines Mannes mit Hut", "en": "Painted portrait of a man wearing a hat" },
+    "IMG_1403.JPG": { "de": "Großes Gemälde mit blauen und grünen Pinselstrichen", "en": "Large painting with blue and green brushstrokes" },
+    "IMG_1404.JPG": { "de": "Modernes Stillleben mit Flasche und Geschirr", "en": "Modern still life with a bottle and tableware" },
+    "IMG_1400.JPG": { "de": "Abstrahiertes Porträt auf heller Museumswand", "en": "Abstracted portrait on a light museum wall" },
+    "IMG_9400.JPG": { "de": "Kubistisches Gemälde mit mehreren Figuren", "en": "Cubist painting with several figures" },
+    "IMG_9401.JPG": { "de": "Kubistisches Gemälde mit zwei Figuren", "en": "Cubist painting with two figures" },
+    "IMG_9305.JPG": { "de": "Handgeschriebenes Menü an einem Taco-Stand", "en": "Handwritten menu at a taco stand" },
+    "IMG_9429.JPG": { "de": "Tacos mit Limette und Getränk", "en": "Tacos with lime and a drink" },
+    "IMG_1263.JPG": { "de": "Kleine Teller mit Essen und einem roten Getränk", "en": "Small plates of food with a red drink" },
+    "IMG_1383.JPG": { "de": "Gefüllte Sandwiches auf Tellern", "en": "Filled sandwiches on plates" },
+    "IMG_1392.JPG": { "de": "Fleischsandwiches und Beilagen auf einem roten Tablett", "en": "Meat sandwiches and sides on a red tray" },
+    "IMG_1351.JPG": { "de": "Weiter Blick über Manhattan bis zum Wasser", "en": "Wide view across Manhattan towards the water" },
+    "IMG_1350.JPG": { "de": "Sonnenlicht über dem Hudson River und den Dächern", "en": "Sunlight over the Hudson River and rooftops" },
+    "IMG_9656.JPG": { "de": "Manhattan aus der Höhe in der blauen Stunde", "en": "Manhattan from above at blue hour" },
+    "IMG_4609.JPG": { "de": "Skyline von Manhattan in der Abenddämmerung", "en": "Manhattan skyline at dusk" },
+    "IMG_9672.JPG": { "de": "Lichter der Stadt und Fluss aus der Höhe", "en": "City lights and river seen from above" },
+    "IMG_9663.JPG": { "de": "Beleuchtete Wolkenkratzer vor dunklem Himmel", "en": "Illuminated skyscrapers against a dark sky" },
+    "IMG_1359.JPG": { "de": "New Yorker Skyline als Lichtermeer bei Nacht", "en": "New York skyline as a sea of lights at night" },
+    "IMG_9449.JPG": { "de": "Freiheitsstatue im goldenen Abendlicht vom Wasser aus", "en": "Statue of Liberty in golden evening light from the water" },
+    "IMG_1333.JPG": { "de": "Freiheitsstatue vor einem orangefarbenen Sonnenuntergang", "en": "Statue of Liberty against an orange sunset" },
+    "IMG_9784.JPG": { "de": "Wolken und Silhouetten der Stadt am Flussufer", "en": "Clouds and city silhouettes at the riverfront" },
+    "IMG_9934.JPG": { "de": "Brücke und Wasser in der Abenddämmerung", "en": "Bridge and water at dusk" },
+    "IMG_9508.JPG": { "de": "Beleuchtete Brücke über dem Fluss bei Nacht", "en": "Illuminated bridge over the river at night" },
+    "IMG_9509.JPG": { "de": "Brücke, Ufer und Hochhäuser bei Nacht", "en": "Bridge, riverbank and high-rises at night" },
+    "IMG_9480.JPG": { "de": "Tribute in Light über der nächtlichen Skyline vom Wasser aus", "en": "Tribute in Light above the night skyline seen from the water" }
+  }
+}

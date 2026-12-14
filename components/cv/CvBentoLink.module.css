@@ -71,13 +71,6 @@
   line-height: 1.08;
 }
 
-.copy p {
-  max-width: 38ch;
-  margin-top: var(--p-spacing-xs);
-  color: var(--p-color-ink-muted);
-  font-size: var(--p-typescale-sm);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     overflow: visible;

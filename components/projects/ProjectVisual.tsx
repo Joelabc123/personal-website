@@ -231,7 +231,6 @@ function GameBoard() {
   return (
     <svg viewBox="0 0 480 260" role="presentation">
       <path className={styles.gameGround} d="M43 219H437" />
-      <path className={styles.captureRoute} d="M127 190C164 150 185 137 211 133M353 190c-36-40-58-53-84-57" />
 
       <g className={`${styles.gamePawn} ${styles.gamePawnLeft}`}>
         <circle cx="96" cy="103" r="22" />
